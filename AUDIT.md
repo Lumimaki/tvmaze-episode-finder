@@ -23,7 +23,7 @@ The initial audit was a read-only review of the project files, Git status, the t
 
 The second read-only audit checked the working files, Git status and index, the four local commits, and two unreachable Git blobs. The working README covered all seven submission requirements, and the ignore rules matched the intended local paths. The credential checks found no obvious secrets or credentials in the reviewed content. The commit email metadata remained present.
 
-The second audit found that the updated README, site changes, and `.gitignore` were still local and outside the current commit. It also found the screenshot was absent at the time. The screenshot has since been added and its README reference verified locally. The submission changes are still uncommitted.
+At the time of the second audit, the updated README, site changes, and `.gitignore` were still uncommitted, and the screenshot was absent. The screenshot was later added and embedded in the README. The submission changes were subsequently committed in `3357caf`.
 
 ## Manual testing and Git history
 
@@ -38,4 +38,9 @@ The user explicitly chose to retain the existing Git history, acknowledging that
 - The credential checks were heuristic. An audit with no matches does not prove the repository is safe to publish.
 - GitHub repository visibility, remote-only history, the live GitHub Pages deployment, and third-party logging and retention were outside the verification scope.
 - TVmaze availability, rate limits, and data coverage still affect the app. Poster image rights remain unverified.
-- The project changes and this audit are local. No Git history was rewritten, and nothing was committed or pushed as part of this review.
+
+## Final publication check
+
+At the time of the final check, all seven submission files were in commit `3357caf`, the working tree was clean, and `main` matched the locally cached `origin/main`. The check confirmed that the README covered all seven submission requirements and embedded the tracked PNG, the ignore rules behaved as intended, and the current Git email setting and latest commit identities used GitHub's `noreply` domain. No obvious secrets, unnecessary files, or sensitive screenshot content or metadata were identified.
+
+The check was read-only. It did not independently verify GitHub repository visibility, the live Pages deployment, browser behavior under HTTP `429`, or rights to TVmaze poster images. The credential checks were heuristic, and historical email visibility remains as accepted by the user.
