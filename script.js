@@ -7,6 +7,7 @@ const episodesMessage = document.getElementById("episodesMessage");
 const resultCount = document.getElementById("resultCount");
 const episodeCount = document.getElementById("episodeCount");
 const episodesHeading = document.getElementById("episodes-heading");
+const rateLimitMessage = "TVmaze is receiving too many requests. Wait a few seconds and try again.";
 
 let searchRequest;
 let episodeRequest;
@@ -97,8 +98,13 @@ async function searchShows(event) {
             { signal }
         );
 
+        if (signal.aborted) return;
+        if (response.status === 429) {
+            resultsMessage.textContent = rateLimitMessage;
+            return;
+        }
         if (!response.ok) {
-            throw new Error("Search request failed");
+            throw new Error(`Search request failed (HTTP ${response.status})`);
         }
 
         const data = await response.json();
@@ -134,8 +140,13 @@ async function getEpisodes(show) {
             { signal }
         );
 
+        if (signal.aborted) return;
+        if (response.status === 429) {
+            episodesMessage.textContent = rateLimitMessage;
+            return;
+        }
         if (!response.ok) {
-            throw new Error("Episode request failed");
+            throw new Error(`Episode request failed (HTTP ${response.status})`);
         }
 
         const data = await response.json();

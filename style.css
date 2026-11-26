@@ -97,6 +97,10 @@ button {
     font-size: 0.8rem;
 }
 
+.attribution a {
+    color: inherit;
+}
+
 .hero {
     position: relative;
     isolation: isolate;
